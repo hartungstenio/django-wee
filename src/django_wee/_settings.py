@@ -9,8 +9,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from django.conf import settings
-from django.core.cache import caches
-from django.http.response import HttpResponsePermanentRedirect, HttpResponseRedirect
+from django.core.cache import DEFAULT_CACHE_ALIAS, BaseCache, caches
+from django.http.response import HttpResponsePermanentRedirect, HttpResponseRedirect, HttpResponseRedirectBase
 
 if TYPE_CHECKING:
     from datetime import timedelta
@@ -25,10 +25,10 @@ def get_short_url_cache() -> BaseCache:
     Reads ``WEE_CACHE_ALIAS`` from Django settings.
     Falls back to the ``"default"`` cache when the setting is absent.
     """
-    return caches[getattr(settings, "WEE_CACHE_ALIAS", "default")]
+    return caches[getattr(settings, "WEE_CACHE_ALIAS", DEFAULT_CACHE_ALIAS)]
 
 
-def get_short_url_cache_timeout() -> float:
+def get_short_url_cache_timeout() -> float | None:
     """Return the cache entry lifetime in seconds.
 
     Reads ``WEE_CACHE_TIMEOUT`` from Django settings.
@@ -37,13 +37,28 @@ def get_short_url_cache_timeout() -> float:
     return getattr(settings, "WEE_CACHE_TIMEOUT", 3600)
 
 
+def get_short_url_cache_prefix() -> str:
+    """Return the prefix used for short-URL cache keys.
+
+    Reads ``WEE_CACHE_PREFIX`` from Django settings.
+    Defaults to ``"WEE"`` when the setting is not defined.
+    """
+    prefix = getattr(settings, "WEE_CACHE_PREFIX", "WEE")
+    if prefix is None:
+        return ""
+    return str(prefix)
+
+
 def get_short_url_cache_key(code: str) -> str:
     """Build the cache key for a given short-URL *code*.
 
     Combines ``WEE_CACHE_PREFIX`` (default ``"WEE"``) with *code* using
     ``:`` as a separator, e.g. ``"WEE:abc123"``.
     """
-    return f"{getattr(settings, 'WEE_CACHE_PREFIX', 'WEE')}:{code}"
+    prefix = get_short_url_cache_prefix()
+    if not prefix:
+        return code
+    return f"{prefix}:{code}"
 
 
 def get_default_ttl() -> float | int | timedelta | None:
