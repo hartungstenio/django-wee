@@ -50,6 +50,10 @@ dev = [
   "ruff",
   { include-group = "types" },
 ]
+docs = [
+  "sphinx",
+  "sphinx-rtd-theme",
+]
 types = [
   "django-stubs-ext (>=5.2)",
   "django-stubs (>=5.2)",
@@ -96,7 +100,17 @@ exclude = ["/.devcontainer", "/.github"]
 source = "vcs"
 
 [tool.hatch.envs.default]
-dependency-groups = ["dev"]
+dependency-groups = ["dev", "docs"]
+
+[tool.hatch.envs.hatch-check-code]
+skip-install = false
+config-path = "none"
+dependencies = ["ruff"]
+
+[tool.hatch.envs.hatch-check-fmt]
+skip-install = false
+config-path = "none"
+dependencies = ["ruff"]
 
 [tool.hatch.envs.hatch-check-types]
 dependency-groups = ["types"]
@@ -128,10 +142,6 @@ matrix.django.dependencies = [
   { value = "django>=6.1,<6.2", if = ["6.1"] },
 ]
 
-[tool.hatch.envs.hatch-static-analysis]
-skip-install = false
-config-path = "none"
-dependencies = ["ruff"]
 
 [tool.mypy]
 strict = true
