@@ -5,6 +5,11 @@
 
 A minimal Django application for creating and resolving short URLs, backed by [Sqids](https://sqids.org/) codes and Django's cache framework.
 
+Following the [Library Skills](https://library-skills.io/) project, the
+installed package includes a `django-wee` Agent Skill under
+`django_wee/.agents/skills/django-wee/SKILL.md` to help coding agents integrate
+and use the library in Django projects.
+
 ---
 
 ## Table of Contents
