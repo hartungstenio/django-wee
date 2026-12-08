@@ -98,6 +98,16 @@ source = "vcs"
 [tool.hatch.envs.default]
 dependency-groups = ["dev"]
 
+[tool.hatch.envs.hatch-check-code]
+skip-install = false
+config-path = "none"
+dependencies = ["ruff"]
+
+[tool.hatch.envs.hatch-check-fmt]
+skip-install = false
+config-path = "none"
+dependencies = ["ruff"]
+
 [tool.hatch.envs.hatch-check-types]
 dependency-groups = ["types"]
 
@@ -127,11 +137,6 @@ matrix.django.dependencies = [
   { value = "django>=6.0,<6.1", if = ["6.0"] },
   { value = "django>=6.1,<6.2", if = ["6.1"] },
 ]
-
-[tool.hatch.envs.hatch-static-analysis]
-skip-install = false
-config-path = "none"
-dependencies = ["ruff"]
 
 [tool.mypy]
 strict = true
