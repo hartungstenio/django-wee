@@ -5,24 +5,29 @@ Provides sync and async helpers that validate, persist, and cache a
 redirect path ready to be included in a response.
 """
 
+from __future__ import annotations
+
 import logging
-from datetime import datetime, timedelta
-from typing import overload
+from typing import TYPE_CHECKING, overload
 
 from asgiref.sync import sync_to_async
-from django.contrib.sites.models import Site
-
-from django_wee._internal import aget_current_site, get_current_site
 
 from ._internal import (
     acache_short_url,
     aget_cached_short_code,
+    aget_current_site,
     cache_short_url,
     get_cached_short_code,
+    get_current_site,
     normalize_url,
     resolve_expiration,
 )
 from .models import ShortUrl
+
+if TYPE_CHECKING:
+    from datetime import datetime, timedelta
+
+    from django.contrib.sites.models import Site
 
 logger = logging.getLogger("django_wee")
 

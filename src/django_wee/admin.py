@@ -1,5 +1,7 @@
 """Django admin configuration for django-wee models."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 from django.contrib import admin

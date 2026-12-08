@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 import warnings
-from datetime import datetime, timedelta
+from datetime import timedelta
 from typing import TYPE_CHECKING, Final
 from urllib.parse import urlparse
 
@@ -21,6 +21,8 @@ from ._settings import (
 )
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     from django.http import HttpRequest, HttpResponse
 
     from .models import ShortUrl
