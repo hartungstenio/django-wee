@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Django `Site` integration for URL creation and resolution: `create_short_url`, `acreate_short_url`, and the current-site helpers now accept and use a `site` instance when provided.
+- Python 3.15 support (with Django 6.1).
 
 ### Changed
 
