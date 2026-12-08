@@ -1,5 +1,7 @@
 """Database models for django-wee."""
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 from django.conf import settings
@@ -11,10 +13,12 @@ from django.utils.translation import gettext_lazy as _
 from django_sqids import SqidsField
 from sqids.constants import DEFAULT_ALPHABET
 
-from ._compat import Self, override
+from ._compat import override
 
 if TYPE_CHECKING:
     from django_stubs_ext.db.models import TypedModelMeta
+
+    from ._compat import Self
 
     ModelMeta = TypedModelMeta
 else:
@@ -51,7 +55,7 @@ class ShortUrl(models.Model):
     customised via ``WEE_MIN_LEN`` and ``WEE_ALPHABET`` settings.
     """
 
-    code: "models.CharField[str, str]" = SqidsField(
+    code: models.CharField[str, str] = SqidsField(
         "id",
         _("code"),
         min_length=getattr(settings, "WEE_MIN_LEN", 8),

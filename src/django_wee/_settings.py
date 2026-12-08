@@ -4,11 +4,19 @@ Each function reads one setting and returns a safe default, so the rest of
 the codebase never has to call :func:`getattr` on the settings object directly.
 """
 
-from datetime import timedelta
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 from django.conf import settings
-from django.core.cache import BaseCache, caches
-from django.http.response import HttpResponsePermanentRedirect, HttpResponseRedirect, HttpResponseRedirectBase
+from django.core.cache import caches
+from django.http.response import HttpResponsePermanentRedirect, HttpResponseRedirect
+
+if TYPE_CHECKING:
+    from datetime import timedelta
+
+    from django.core.cache import BaseCache
+    from django.http.response import HttpResponseRedirectBase
 
 
 def get_short_url_cache() -> BaseCache:
