@@ -54,7 +54,7 @@ types = [
   "django-stubs-ext (>=5.2)",
   "django-stubs (>=5.2)",
   "mypy",
-  "pyrefly",
+  "pyrefly (>=1.5.2)",
 ]
 
 [build-system]
@@ -109,6 +109,7 @@ config-path = "none"
 dependencies = ["ruff"]
 
 [tool.hatch.envs.hatch-check-types]
+dependencies = []
 dependency-groups = ["types"]
 
 [tool.hatch.envs.hatch-check-types.scripts]

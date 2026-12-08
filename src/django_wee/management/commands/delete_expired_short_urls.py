@@ -67,7 +67,7 @@ class Command(BaseCommand):
         older_than = cast("timedelta | None", options["older_than"])
         dry_run = cast("bool", options["dry_run"])
 
-        queryset = ShortUrl.objects.expired()  # pyrefly: ignore [missing-attribute]
+        queryset = ShortUrl.objects.expired()
         if older_than:
             threshold = timezone.now() - older_than
             queryset = queryset.filter(expires_at__lte=threshold)
