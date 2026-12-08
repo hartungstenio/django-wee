@@ -7,6 +7,8 @@ redirect path ready to be included in a response.
 
 from __future__ import annotations
 
+__lazy_modules__ = ["asgiref.sync", "django_wee._internal"]
+
 import logging
 from typing import TYPE_CHECKING, overload
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+__lazy_modules__ = ["asgiref.sync"]
+
 import logging
 import warnings
 from datetime import timedelta
