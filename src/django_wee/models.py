@@ -51,7 +51,7 @@ class ShortUrl(models.Model):
     customised via ``WEE_MIN_LEN`` and ``WEE_ALPHABET`` settings.
     """
 
-    code = SqidsField(
+    code: "models.CharField[str, str]" = SqidsField(
         "id",
         _("code"),
         min_length=getattr(settings, "WEE_MIN_LEN", 8),
