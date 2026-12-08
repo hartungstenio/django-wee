@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = ["django_wee._internal"]
+
 from typing import TYPE_CHECKING
 
 from django.core.exceptions import ObjectDoesNotExist
