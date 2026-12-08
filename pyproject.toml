@@ -20,6 +20,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
@@ -122,15 +123,19 @@ check = [
 dependency-groups = ["dev"]
 
 [[tool.hatch.envs.hatch-test.matrix]]
-python = ["3.10", "3.11", "3.12", "3.13", "3.14"]
+python = ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
 
 [[tool.hatch.envs.hatch-test.matrix]]
 django = ["5.2"]
 python = ["3.10", "3.11", "3.12", "3.13", "3.14"]
 
 [[tool.hatch.envs.hatch-test.matrix]]
-django = ["6.0", "6.1"]
+django = ["6.0"]
 python = ["3.12", "3.13", "3.14"]
+
+[[tool.hatch.envs.hatch-test.matrix]]
+django = ["6.1"]
+python = ["3.12", "3.13", "3.14", "3.15"]
 
 [tool.hatch.envs.hatch-test.overrides]
 matrix.django.dependencies = [
@@ -153,7 +158,7 @@ ignore_missing_imports = true
 project-includes = ["src"]
 project-excludes = ["**/migrations"]
 preset = "strict"
-min-severity = "ignore"
+min-severity = "info"
 
 [tool.pytest]
 pythonpath = [".", "src"]
